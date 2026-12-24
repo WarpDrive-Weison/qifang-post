@@ -4,13 +4,13 @@
   <p>面向抖音、视频号、小红书与快手的桌面短视频发布工作台</p>
 </div>
 
-> 当前版本 **0.2.136**：Mac 使用齐放Post APP；Windows 使用 **AI 技能 + 本机浏览器**，无需安装齐放 APP。**推荐使用 Codex 配合技能使用，大语言模型选择 GPT 5.6 sol 以上模型。**Mac 安装包仍为 ad-hoc 签名、未公证的 QA 预发布；旧 Windows APP 安装程序仍不提供下载。
+> 当前版本 **0.2.149**：Mac 使用齐放Post APP；Windows 使用 **AI 技能 + 本机浏览器**，无需安装齐放 APP。**推荐使用 Codex 配合技能使用，大语言模型选择 GPT 5.6 sol 以上模型。**Mac 安装包仍为 ad-hoc 签名、未公证的 QA 预发布；旧 Windows APP 安装程序仍不提供下载。
 
 ## 两种运行方式
 
 | 方式 | 需要什么 | 谁执行自动化 |
 | --- | --- | --- |
-| Mac APP 0.2.136 | Apple 芯片 Mac、齐放 APP | APP 内置 Chromium 与发布引擎 |
+| Mac APP 0.2.149 | Apple 芯片 Mac、齐放 APP | APP 内置 Chromium 与发布引擎 |
 | Windows 技能 0.2.120 | 技能、具备本机浏览器控制/文件上传能力的 AI 客户端、其支持的浏览器 | AI 按技能操作用户授权的 Edge、Chrome 等本机浏览器 |
 
 Windows 模式不要求齐放 APP，但不是“无需任何软件”：技能本身不含 AI 模型或浏览器控制工具。安装和能力检查见 [Windows 技能指南](docs/WINDOWS_SKILL.md)。下方 APP 功能及使用流程指 Mac 模式；Windows 的自动化效果取决于 AI 客户端与浏览器工具，不能直接沿用 Mac 验收结果。
@@ -27,7 +27,11 @@ Windows 模式不要求齐放 APP，但不是“无需任何软件”：技能�
 
 ## 下载
 
-### 0.2.136 更新重点
+### 0.2.149 更新重点
+
+工作台编辑标题、正文和通用话题时，只保存改动的字段，不再反复重写整份任务历史。正常保存不打断输入，遇到慢保存或失败仍会提醒。切换视频、同步文案和正常退出前会检查尚未保存的改动。
+
+### 话题规则
 
 四个平台的话题名称统一去除空格与不可见空白，例如 `Mac Mini` → `MacMini`。AI 生成、手工输入、旧草稿和平台单独设置采用同一规则；作品标题和正文不变。旧任务不会因此自动重发。
 
@@ -47,10 +51,11 @@ Windows 模式不要求齐放 APP，但不是“无需任何软件”：技能�
 - 任务记录支持搜索与平台筛选；改进空状态、窄窗口和错误提示。
 - 强化安装包隐私检查。AI 标题 20 字、正文 60 字规则与人工自由编辑保持分离。
 
-Mac 请前往 [v0.2.136 Release](https://github.com/WarpDrive-Weison/qifang-post/releases/tag/v0.2.136) 下载：
+Mac 请前往 [v0.2.149 Release](https://github.com/WarpDrive-Weison/qifang-post/releases/tag/v0.2.149) 下载：
 
-- macOS 安装包（推荐）：`QifangPost-0.2.136-macOS-QA-arm64.dmg`
-- 校验清单：`SHA256SUMS-0.2.136.txt`
+- macOS 安装包（推荐）：`QifangPost-0.2.149-macOS-QA-arm64.dmg`
+- 校验清单：`SHA256SUMS-0.2.149.txt`
+- 技术文档：`qifang-post-docs-0.2.149.zip`
 - AI 技能未改版，仍从 [v0.2.120 Release](https://github.com/WarpDrive-Weison/qifang-post/releases/tag/v0.2.120) 下载 `qifang-post-skill-0.2.120.zip` 和对应的技能摘要。
 - 第三方合规材料：`ffmpeg-9.0.1.tar.xz` 和 `ffmpeg-9.0.1.tar.xz.asc`
 
@@ -75,7 +80,7 @@ Intel Mac 与更旧 macOS 不在当前 APP 支持范围内。Windows 提供技�
 
 ## AI 文案说明
 
-0.2.120 保留默认 HTTPS 文案中转地址：APP 把必要文本提交到齐放Post服务端，由服务端调用 AI 并返回文案；上游 API Key 不放在客户端配置中。使用默认服务不要求用户自行填写 Key，服务可用性和额度仍受服务端控制。也可手动填写文案，或自行配置 DeepSeek / OpenAI 兼容 API。
+Mac 版保留默认 HTTPS 文案中转地址：APP 把必要文本提交到齐放Post服务端，由服务端调用 AI 并返回文案；上游 API Key 不放在客户端配置中。使用默认服务不要求用户自行填写 Key，服务可用性和额度仍受服务端控制。也可手动填写文案，或自行配置 DeepSeek / OpenAI 兼容 API。
 
 默认 AI 请求涉及逐字稿、标题上下文、时长、媒体摘要和安装标识；不会把完整视频作为文案请求发送。此包未启用托管媒体上传或云端转写。详见 [隐私说明](PRIVACY.md)。本次发布核对了包内配置，未将配置存在冒充线上 AI 服务验收。
 
@@ -109,7 +114,7 @@ APP 的“发布成功”是提交后作品列表同标题核验的业务状态�
 
 ## 版本与验收
 
-[0.2.136 更新与验收说明](docs/RELEASE_NOTES_0.2.136.md)。平台页面会持续变化，安装验证不等同于公网投稿。
+[0.2.149 更新与验收说明](docs/RELEASE_NOTES_0.2.149.md)。平台页面会持续变化，安装验证不等同于公网投稿。
 
 ## 第三方平台声明
 
